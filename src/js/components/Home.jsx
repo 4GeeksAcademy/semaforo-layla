@@ -1,28 +1,36 @@
-import React from "react";
+import React, {useState} from "react";
+
 
 //include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
+
 
 //create your first component
-const Home = () => {
-	return (
-		<div className="text-center">
-            
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+const Home = () => {
+
+	const [activo, setActivo] = useState ("")
+	const colorActivo = (color)=> {
+		setActivo(color)
+	}
+
+
+	return (
+
+	<>
+
+		<div className="semaforo">
+		<div className="box">
+			<div className="container">
+				<span className= {activo === "rojo" ? "rojo rojo-activo" : "rojo"} onClick={()=> colorActivo("rojo")}></span>
+				<span className= {activo === "amarillo" ? "amarillo amarillo-activo" : "amarillo"} onClick={()=> colorActivo("amarillo")}></span>
+				<span className= {activo === "verde" ? "verde verde-activo" : "verde"} onClick={()=> colorActivo("verde")}></span>
+			</div>
 		</div>
-	);
-};
+		</div>
+	</>
+	);	
+}
+//
+
 
 export default Home;
